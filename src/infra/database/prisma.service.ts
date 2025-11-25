@@ -3,6 +3,8 @@ import { PrismaClient } from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
 
+console.log('DB URL:', process.env.DATABASE_URL);
+
 @Injectable()
 export class PrismaService
   extends PrismaClient

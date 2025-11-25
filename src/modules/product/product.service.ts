@@ -4,6 +4,8 @@ import { UpdateProductDto } from './dto/update-product.dto';
 import { PrismaService } from 'src/infra/database/prisma.service';
 import { error } from 'node:console';
 import { isEmpty } from 'class-validator';
+import { ProductResponse } from './dto/product-response';
+import { plainToInstance } from 'class-transformer';
 
 @Injectable()
 export class ProductService {
@@ -28,8 +30,21 @@ export class ProductService {
     }
   }
 
-  async findAll() {
-    return await this.prisma.product.findMany();
+  async findAll(): Promise<ProductResponse[]> {
+    const data = await this.prisma.product.findMany({
+      select: {
+        id: true,
+        name: true,
+        price: true,
+      },
+    });
+
+    const dataReturn = data.map((val) => ({
+      ...val,
+      price: val.price ? Number(val.price) : 0,
+    }));
+
+    return plainToInstance(ProductResponse, dataReturn);
   }
 
   findOne(id: number) {
