@@ -6,6 +6,7 @@ import { PrismaModule } from './infra/database/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { auth } from './infra/auth/auth';
+import { CategoryModule } from './modules/category/category.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { auth } from './infra/auth/auth';
     PrismaModule,
     ProductModule,
     AuthModule.forRoot({ auth }),
+    CategoryModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,4 +1,4 @@
-import { Transform } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
 import { CreateProductDto } from './create-product.dto';
 import { Product } from '../entities/product.entity';
 
@@ -7,6 +7,15 @@ export class ProductResponse {
 
   name: string;
 
-  @Transform(({ value }) => Number(value))
+  imagePath: string;
+
+  category: string;
+
+  description: string;
+
+  quantity: number;
+
+  @Type(() => Number)
+  @Transform(({ value }) => (value ? Number(value) : 0))
   price: number;
 }

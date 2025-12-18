@@ -14,26 +14,24 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 import { ProductResponse } from './dto/product-response';
+import { GetProductDto } from './dto/get-product.dto';
 
-@UseInterceptors(ClassSerializerInterceptor)
 @Controller('products')
 export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
   @Post()
-  @AllowAnonymous()
   create(@Body() createProductDto: CreateProductDto) {
     return this.productService.create(createProductDto);
   }
 
   @Get()
   @AllowAnonymous()
-  findAll(): Promise<ProductResponse[]> {
-    return this.productService.findAll();
+  findAll(getProductDto: GetProductDto) {
+    return this.productService.findAll(getProductDto);
   }
 
   @Get(':id')
-  @AllowAnonymous()
   findOne(@Param('id') id: string) {
     return this.productService.findOne(+id);
   }
