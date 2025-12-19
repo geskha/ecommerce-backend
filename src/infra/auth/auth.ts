@@ -9,6 +9,9 @@ export const auth = betterAuth({
   database: prismaAdapter(prisma, {
     provider: 'postgresql',
   }),
+  admin: {
+    disableAdminProtection: true,
+  },
   emailAndPassword: {
     enabled: true,
     disableSignUp: false,
